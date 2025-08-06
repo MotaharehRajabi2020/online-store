@@ -1,0 +1,22 @@
+<div class="map-page">
+  <header class="map-header">
+        <h2>مراکز خرید مشهد</h2>
+
+    <a routerLink="/Dashboard" class="back-link">
+      <i class="fas fa-arrow-left"></i>
+      <span>بازگشت</span>
+    </a>
+  </header>
+
+  <main class="map-content">
+    <div class="map-container">
+      <div id="map"></div>
+      
+      <div *ngIf="selectedMall" class="mall-info-card">
+        <h3>{{ selectedMall.name }}</h3>
+        <p class="address">{{ selectedMall.address }}</p>
+        <button class="reserve-btn" (click)="showMallDetails()">مشاهده جزئیات</button>
+      </div>
+    </div>
+  </main>
+</div>

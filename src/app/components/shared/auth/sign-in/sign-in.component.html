@@ -1,0 +1,61 @@
+<div class="container">
+  <div class="signin-form">
+    <div class="image-container">
+      <img src="../../../../../assets/img/nike.png" alt="لوگو" />
+    </div>
+
+    <h1>وارد شوید</h1>
+    <p class="s1">وارد کردن شماره موبایل و گذرواژه خود برای ورود</p>
+
+    <form [formGroup]="signinForm" (ngSubmit)="onSubmit()">
+      <div class="top-decoration"></div>
+
+      <span class="top-blob"></span>
+      <span class="top-blob2"></span>
+
+
+      <div class="input-group">
+        <label class="font-label" for="mobile">شماره موبایل</label>
+        <input
+          type="text"
+          id="mobile"
+          class="font-input input-field"
+          formControlName="mobile"
+          autocomplete="off"
+        />
+        <div
+          *ngIf="signinForm.get('mobile')?.invalid && signinForm.get('mobile')?.touched"
+          class="error-message"
+        >
+          شماره موبایل معتبر نیست
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label class="font-label" for="password">گذرواژه</label>
+        <input
+          type="password"
+          id="password"
+          class="font-input input-field"
+          formControlName="password"
+        />
+        <div
+          *ngIf="signinForm.get('password')?.invalid && signinForm.get('password')?.touched"
+          class="error-message"
+        >
+          رمز عبور الزامی است
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" [disabled]="!signinForm.valid">
+        ورود
+      </button>
+
+      <!-- لینک بازیابی رمز عبور -->
+      <a routerLink="/ForgotPassword" class="forgot-password">فراموشی رمز عبور؟ بازیابی رمز عبور</a>
+
+      <!-- لینک ثبت‌نام برای کاربران جدید -->
+      <a routerLink="/SignUp" class="signup-link">حساب کاربری ندارید؟ ثبت‌نام کنید</a>
+    </form>
+  </div>
+</div>

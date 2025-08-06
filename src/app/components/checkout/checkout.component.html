@@ -1,0 +1,94 @@
+<div class="checkout-container">
+  <h2>تسویه حساب</h2>
+  
+  <div *ngIf="cartService.getCartItems().length === 0" class="empty-cart">
+    <p>سبد خرید شما خالی است</p>
+    <a routerLink="/Dashboard" class="back-to-shop">بازگشت به فروشگاه</a>
+  </div>
+
+  <div *ngIf="cartService.getCartItems().length > 0">
+    <div class="order-summary">
+      <h3>خلاصه سفارش</h3>
+      <div *ngFor="let item of cartService.getCartItems()" class="order-item">
+        <span>{{ item.title }}</span>
+        <span>{{ item.price | currency }}</span>
+      </div>
+      <div class="order-total">
+        <span>جمع کل:</span>
+        <span>{{ cartService.getTotalPrice() | currency }}</span>
+      </div>
+    </div>
+
+    <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()" class="checkout-form">
+      <!-- نام کامل -->
+      <div class="form-group">
+        <label for="fullName">نام کامل</label>
+        <input 
+          type="text" 
+          id="fullName" 
+          formControlName="fullName"
+          [class.invalid]="fc['fullName'].invalid && (fc['fullName'].dirty || fc['fullName'].touched || isSubmitted)"
+        >
+        <div *ngIf="fc['fullName'].invalid && (fc['fullName'].dirty || fc['fullName'].touched || isSubmitted)" class="error-message">
+          <span *ngIf="fc['fullName'].errors?.['required']">نام الزامی است</span>
+          <span *ngIf="fc['fullName'].errors?.['minlength']">حداقل ۳ کاراکتر نیاز است</span>
+          <span *ngIf="fc['fullName'].errors?.['pattern']">فقط حروف فارسی مجاز است</span>
+        </div>
+      </div>
+
+      <!-- آدرس -->
+      <div class="form-group">
+        <label for="address">آدرس کامل</label>
+        <textarea 
+          id="address" 
+          formControlName="address"
+          [class.invalid]="fc['address'].invalid && (fc['address'].dirty || fc['address'].touched || isSubmitted)"
+        ></textarea>
+        <div *ngIf="fc['address'].invalid && (fc['address'].dirty || fc['address'].touched || isSubmitted)" class="error-message">
+          <span *ngIf="fc['address'].errors?.['required']">آدرس الزامی است</span>
+          <span *ngIf="fc['address'].errors?.['minlength']">حداقل ۱۰ کاراکتر نیاز است</span>
+        </div>
+      </div>
+
+      <!-- کارت بانکی -->
+      <div class="form-group">
+        <label for="creditCard">شماره کارت (۱۶ رقمی)</label>
+        <input 
+          type="text" 
+          id="creditCard" 
+          formControlName="creditCard"
+          placeholder="1234567890123456"
+          [class.invalid]="fc['creditCard'].invalid && (fc['creditCard'].dirty || fc['creditCard'].touched || isSubmitted)"
+        >
+        <div *ngIf="fc['creditCard'].invalid && (fc['creditCard'].dirty || fc['creditCard'].touched || isSubmitted)" class="error-message">
+          <span *ngIf="fc['creditCard'].errors?.['required']">شماره کارت الزامی است</span>
+          <span *ngIf="fc['creditCard'].errors?.['pattern'] || fc['creditCard'].errors?.['min'] || fc['creditCard'].errors?.['max']">
+            شماره کارت معتبر وارد کنید (۱۶ رقم)
+          </span>
+        </div>
+      </div>
+
+      <!-- قوانین -->
+      <div class="form-group terms-group">
+        <input 
+          type="checkbox" 
+          id="terms" 
+          formControlName="terms"
+          [class.invalid]="fc['terms'].invalid && (fc['terms'].dirty || fc['terms'].touched || isSubmitted)"
+        >
+        <label for="terms">با <a href="#">قوانین و شرایط</a> موافقم</label>
+        <div *ngIf="fc['terms'].invalid && (fc['terms'].dirty || fc['terms'].touched || isSubmitted)" class="error-message">
+          <span>پذیرش قوانین الزامی است</span>
+        </div>
+      </div>
+
+      <button 
+        type="submit" 
+        class="submit-btn"
+        [disabled]="checkoutForm.invalid || cartService.getCartItems().length === 0"
+      >
+        تأیید و پرداخت
+      </button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,150 @@
+<!-- Header -->
+
+<div class="dashboard-header">
+    <div class="header-title">
+      <img src="../../assets/img/nike.png" alt="ویپاد" class="logo">
+    </div>
+    <div class="icons">
+      <div class="notification-badge">
+        <i class="fa-regular fa-user"></i>
+      </div>
+      
+      <a routerLink="/cart" class="location-link">
+        <i class="fa-solid fa-cart-shopping" style="color: transparent; -webkit-text-stroke: 2px #333;"></i>
+      </a>
+
+          <a routerLink="/Map" class="location-link">
+            <i class="fas fa-map-marker-alt location-icon"></i>
+         </a>
+
+    </div>
+
+</div>
+<div class="dashboard-container">
+  
+
+  <!-- Search Box -->
+  <div class="search-box">
+    <input type="text" placeholder="جستجو...">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </div>
+  
+  <!-- Swiper Section -->
+  <div class="swiper-container">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <img src="../../../../assets/img/1.jpg" alt="Image 1" />
+      </div>
+      <div class="swiper-slide">
+        <img src="../../../../assets/img/2.jpg" alt="Image 2" />
+      </div>
+      <div class="swiper-slide">
+        <img src="../../../../assets/img/3.jpg" alt="Image 3" />
+      </div>
+      <div class="swiper-slide">
+        <img src="../../../../assets/img/4.jpg" alt="Image 4" />
+      </div>
+      <div class="swiper-slide">
+        <img src="../../../../assets/img/5.jpg" alt="Image 4" />
+      </div>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+  
+
+
+<!-- product-->
+
+
+<!-- <div  *ngFor="let productModel of myProduct" class="st display">
+    <img src="{{productModel.image}}" class="img">
+
+    
+    
+   <h2 class="display">{{productModel.id}}</h2> 
+   
+    <h3 class="display">{{productModel.category}}</h3>
+    <h5 class="display">{{productModel.title}}</h5>
+    
+
+    <h4 class="display"> $ {{productModel.price}} </h4>
+
+    <button>مشاهده جزییات</button>
+
+
+
+
+    
+
+   
+
+
+</div> -->
+
+<div class="products-section">
+  <div class="category-header">
+    <h2 class="category-title">دسته بندی محصولات</h2>
+    <div class="category-divider"></div>
+  </div>
+
+  <div class="product-grid">
+    <div *ngFor="let productModel of myProduct" class="product-card">
+      <!-- بخش تصویر -->
+      <div class="product-image-container">
+        <img src="{{productModel.image}}" class="product-image" />
+      </div>
+
+      <!-- بخش متن -->
+      <div class="product-details">
+        <span class="product-id">کد: {{ productModel.id }}</span>
+        <span class="product-category">{{ productModel.category }}</span>
+        <h3 class="product-title">{{ productModel.title }}</h3>
+        <div class="product-price">$ {{ productModel.price }}</div>
+      </div>
+
+      <!-- بخش دکمه پایین کارت -->
+      <!-- تغییر دکمه مشاهده جزئیات -->
+            <button class="product-action-btn" [routerLink]="['/products', productModel.id]">
+               <span>مشاهده جزییات</span>
+               <i class="icon-eye"></i>
+            </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Account Cards -->
+  <div class="account-section">
+    <div class="account-card">
+      <h2>قرزند</h2>
+      <p>فرزند : ******</p>
+    </div> 
+  </div>
+
+   
+
+
+
+
+  <!-- Footer -->
+  <div class="dashboard-footer">
+    <div class="footer-item">
+      <i class="fas fa-home"></i>
+      <span>خانه</span>
+    </div>
+    <div class="footer-item">
+      <i class="fas fa-search"></i>
+     
+    </div>
+    <div class="footer-item">
+      <i class="fas fa-users"></i>
+ 
+    </div>
+    <div class="footer-item">
+      <i class="fas fa-cog"></i>
+    
+    </div>
+  </div>
+

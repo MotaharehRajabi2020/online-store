@@ -1,0 +1,34 @@
+<div class="product-details-container">
+  <div *ngIf="loading" class="loading-spinner">
+    در حال بارگذاری...
+  </div>
+
+  <div *ngIf="!loading && product" class="product-details-card">
+    <div class="product-image-section">
+      <img [src]="product.image" [alt]="product.title" class="main-product-image">
+    </div>
+
+    <div class="product-info-section">
+      <h1 class="product-title">{{ product.title }}</h1>
+      <div class="product-meta">
+        <span class="product-category">{{ product.category }}</span>
+        <span class="product-id">کد محصول: {{ product.id }}</span>
+      </div>
+      
+      <div class="product-price">
+        {{ product.price }} $
+      </div>
+
+      <div class="product-description">
+        <h3>توضیحات محصول</h3>
+        <p>{{ product.description }}</p>
+      </div>
+
+   <button class="add-to-cart-btn" (click)="addToCart()">افزودن به سبد خرید</button>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !product" class="not-found">
+    محصول مورد نظر یافت نشد
+  </div>
+</div>

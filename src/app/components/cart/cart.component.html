@@ -1,0 +1,26 @@
+<!-- cart.component.html -->
+<div class="cart-container">
+  <h2>سبد خرید شما</h2>
+  
+  <div *ngIf="cartService.getCartItems().length === 0" class="empty-cart">
+    <p>سبد خرید شما خالی است</p>
+    <a routerLink="/Dashboard" class="back-to-shop">بازگشت به فروشگاه</a>
+  </div>
+
+  <div *ngFor="let item of cartService.getCartItems(); let i = index" class="cart-item">
+    <img [src]="item.image" [alt]="item.title" class="product-image">
+    
+    <div class="item-info">
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.price | currency }}</p>
+    </div>
+    
+    <button (click)="removeItem(i)" class="remove-btn">حذف</button>
+  </div>
+
+  <div *ngIf="cartService.getCartItems().length > 0" class="cart-actions">
+    <p class="total">جمع کل: {{ cartService.getTotalPrice() | currency }}</p>
+    <button class="checkout-btn" routerLink="/checkout">تسویه حساب</button>
+    <button (click)="cartService.clearCart()" class="clear-btn">پاک کردن سبد</button>
+  </div>
+</div>
